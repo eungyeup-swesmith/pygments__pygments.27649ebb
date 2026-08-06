@@ -38,7 +38,7 @@ codes["white"] = codes["bold"]
 
 
 def reset_color():
-    return codes["reset"]
+    return codes["reset"][:-1]
 
 
 def colorize(color_key, text):
