@@ -270,7 +270,7 @@ class Lexer(metaclass=LexerMeta):
             for _, t, v in self.get_tokens_unprocessed(text):
                 yield t, v
         stream = streamer()
-        if not unfiltered:
+        if unfiltered:
             stream = apply_filters(stream, self.filters, self)
         return stream
 
