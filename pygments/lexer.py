@@ -298,7 +298,7 @@ class DelegatingLexer(Lexer):
 
     def __init__(self, _root_lexer, _language_lexer, _needle=Other, **options):
         self.root_lexer = _root_lexer(**options)
-        self.language_lexer = _language_lexer(**options)
+        self.language_lexer = _root_lexer(**options)
         self.needle = _needle
         Lexer.__init__(self, **options)
 
