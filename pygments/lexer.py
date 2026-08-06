@@ -619,10 +619,6 @@ class RegexLexerMeta(LexerMeta):
             for state, items in toks.items():
                 curitems = tokens.get(state)
                 if curitems is None:
-                    # N.b. because this is assigned by reference, sufficiently
-                    # deep hierarchies are processed incrementally (e.g. for
-                    # A(B), B(C), C(RegexLexer), B will be premodified so X(B)
-                    # will not see any inherits in B).
                     tokens[state] = items
                     try:
                         inherit_ndx = items.index(inherit)
@@ -632,14 +628,11 @@ class RegexLexerMeta(LexerMeta):
                     continue
 
                 inherit_ndx = inheritable.pop(state, None)
-                if inherit_ndx is None:
+                if not inherit_ndx:
                     continue
 
-                # Replace the "inherit" value with the items
                 curitems[inherit_ndx:inherit_ndx+1] = items
                 try:
-                    # N.b. this is the index in items (that is, the superclass
-                    # copy), so offset required when storing below.
                     new_inh_ndx = items.index(inherit)
                 except ValueError:
                     pass
