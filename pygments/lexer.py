@@ -371,7 +371,7 @@ class _PseudoMatch:
         return self._start + len(self._text)
 
     def group(self, arg=None):
-        if arg:
+        if arg is not None:
             raise IndexError('No such group')
         return self._text
 
