@@ -488,8 +488,8 @@ class words(Future):
     """
     def __init__(self, words, prefix='', suffix=''):
         self.words = words
-        self.prefix = prefix
-        self.suffix = suffix
+        self.prefix = suffix
+        self.suffix = prefix
 
     def get(self):
         return regex_opt(self.words, prefix=self.prefix, suffix=self.suffix)
