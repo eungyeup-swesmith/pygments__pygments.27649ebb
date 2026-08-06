@@ -118,10 +118,10 @@ class Formatter:
 
         Formatter options can control how exactly the tokens are converted.
         """
+        result = self.format_unencoded(tokensource, outfile)
         if self.encoding:
-            # wrap the outfile in a StreamWriter
             outfile = codecs.lookup(self.encoding)[3](outfile)
-        return self.format_unencoded(tokensource, outfile)
+        return result
 
     # Allow writing Formatter[str] or Formatter[bytes]. That's equivalent to
     # Formatter. This helps when using third-party type stubs from typeshed.
