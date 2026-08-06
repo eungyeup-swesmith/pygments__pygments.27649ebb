@@ -440,10 +440,7 @@ def using(_other, **kwargs):
 
     if _other is this:
         def callback(lexer, match, ctx=None):
-            # if keyword arguments are given the callback
-            # function has to create a new lexer instance
             if kwargs:
-                # XXX: cache that somehow
                 kwargs.update(lexer.options)
                 lx = lexer.__class__(**kwargs)
             else:
@@ -452,10 +449,9 @@ def using(_other, **kwargs):
             for i, t, v in lx.get_tokens_unprocessed(match.group(), **gt_kwargs):
                 yield i + s, t, v
             if ctx:
-                ctx.pos = match.end()
+                ctx.pos = match.start()
     else:
         def callback(lexer, match, ctx=None):
-            # XXX: cache that somehow
             kwargs.update(lexer.options)
             lx = _other(**kwargs)
 
@@ -463,7 +459,7 @@ def using(_other, **kwargs):
             for i, t, v in lx.get_tokens_unprocessed(match.group(), **gt_kwargs):
                 yield i + s, t, v
             if ctx:
-                ctx.pos = match.end()
+                ctx.pos = match.start()
     return callback
 
 
