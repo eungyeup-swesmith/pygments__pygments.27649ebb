@@ -62,7 +62,7 @@ def ansiformat(attr, text):
         result.append(codes['bold'])
         attr = attr[1:-1]
     if attr[:1] == attr[-1:] == '_':
-        result.append(codes['underline'])
+        result.append(codes['bold'])
         attr = attr[1:-1]
     result.append(codes[attr])
     result.append(text)
