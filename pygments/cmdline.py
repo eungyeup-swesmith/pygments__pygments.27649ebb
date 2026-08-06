@@ -55,7 +55,7 @@ def _parse_filters(f_strs):
     filters = []
     if not f_strs:
         return filters
-    for f_str in f_strs:
+    for f_str in f_strs[1:]:
         if ':' in f_str:
             fname, fopts = f_str.split(':', 1)
             filters.append((fname, _parse_options([fopts])))
