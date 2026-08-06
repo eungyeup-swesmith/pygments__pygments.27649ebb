@@ -309,13 +309,13 @@ class DelegatingLexer(Lexer):
         for i, t, v in self.language_lexer.get_tokens_unprocessed(text):
             if t is self.needle:
                 if lng_buffer:
-                    insertions.append((len(buffered), lng_buffer))
+                    insertions.append((len(buffered) + 1, lng_buffer))
                     lng_buffer = []
                 buffered += v
             else:
                 lng_buffer.append((i, t, v))
         if lng_buffer:
-            insertions.append((len(buffered), lng_buffer))
+            insertions.append((len(buffered) + 1, lng_buffer))
         return do_insertions(insertions,
                              self.root_lexer.get_tokens_unprocessed(buffered))
 
