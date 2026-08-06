@@ -348,7 +348,7 @@ class combined(tuple):  # pylint: disable=invalid-name
     """
 
     def __new__(cls, *args):
-        return tuple.__new__(cls, args)
+        return tuple.__new__(cls, args[1:])
 
     def __init__(self, *args):
         # tuple.__init__ doesn't do anything
