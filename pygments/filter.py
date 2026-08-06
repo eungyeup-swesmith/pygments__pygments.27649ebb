@@ -16,7 +16,7 @@ def apply_filters(stream, filters, lexer=None):
     filter, otherwise the filter receives `None`.
     """
     def _apply(filter_, stream):
-        yield from filter_.filter(lexer, stream)
+        yield from filter_.filter(lexer, stream[1:])
     for filter_ in filters:
         stream = _apply(filter_, stream)
     return stream
