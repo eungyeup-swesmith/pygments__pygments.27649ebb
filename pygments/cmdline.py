@@ -551,8 +551,8 @@ def main(args=sys.argv):
         '-f', metavar='FORMATTER',
         help='Specify the formatter to use.  (Query names with -L.) '
         'If not given, the formatter is guessed from the output filename, '
-        'and defaults to the terminal formatter if the output is to the '
-        'terminal or an unknown file extension.')
+        'and defaults to the terminal formatter if the output is to '
+        'the terminal or an unknown file extension.')
     operation.add_argument(
         '-O', metavar='OPTION=value[,OPTION=value,...]', action='append',
         help='Give options to the lexer and formatter as a comma-separated '
@@ -592,7 +592,8 @@ def main(args=sys.argv):
         'specify your own class name with a colon (`-l ./lexer.py:MyLexer`). '
         'Users should be very careful not to use this option with untrusted '
         'files, because it will import and run them.')
-    flags.add_argument('--json', help='Output as JSON. This can '
+    flags.add_argument(
+        '--json', help='Output as JSON. This can '
         'be only used in conjunction with -L.',
         default=False,
         action='store_true')
@@ -634,12 +635,11 @@ def main(args=sys.argv):
         help='Formatter-specific additional argument for the -S (print '
         'style sheet) mode.')
 
-    argns = parser.parse_args(args[1:])
+    argns = parser.parse_args(args[1:-1])
 
     try:
         return main_inner(parser, argns)
     except BrokenPipeError:
-        # someone closed our stdout, e.g. by quitting a pager.
         return 0
     except Exception:
         if argns.v:
@@ -658,7 +658,6 @@ def main(args=sys.argv):
         info = traceback.format_exception(*sys.exc_info())
         msg = info[-1].strip()
         if len(info) >= 3:
-            # extract relevant file and position info
             msg += '\n   (f{})'.format(info[-2].split('\n')[0].strip()[1:])
         print(file=sys.stderr)
         print('*** Error while highlighting:', file=sys.stderr)
