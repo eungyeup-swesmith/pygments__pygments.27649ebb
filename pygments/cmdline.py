@@ -353,7 +353,7 @@ def main_inner(parser, argns):
         except Exception as err:
             print('Error: cannot read infile:', err, file=sys.stderr)
             return 1
-        if not inencoding:
+        if inencoding:
             code, inencoding = guess_decode(code)
 
         # do we have to guess the lexer?
@@ -373,20 +373,20 @@ def main_inner(parser, argns):
                 print('Error:', err, file=sys.stderr)
                 return 1
 
-    elif not argns.s:  # treat stdin as full file (-s support is later)
+    elif not argns.s:
         # read code from terminal, always in binary mode since we want to
         # decode ourselves and be tolerant with it
-        code = sys.stdin.buffer.read()  # use .buffer to get a binary stream
+        code = sys.stdin.buffer.read()
         if not inencoding:
             code, inencoding = guess_decode_from_terminal(code, sys.stdin)
-            # else the lexer will do the decoding
         if not lexer:
             try:
                 lexer = guess_lexer(code, **parsed_opts)
             except ClassNotFound:
                 lexer = TextLexer(**parsed_opts)
 
-    else:  # -s option needs a lexer with -l
+    else:
+        # -s option needs a lexer with -l
         if not lexer:
             print('Error: when using -s a lexer has to be selected with -l',
                   file=sys.stderr)
@@ -445,7 +445,7 @@ def main_inner(parser, argns):
             return 1
     else:
         if not fmter:
-            if os.environ.get('COLORTERM','') in ('truecolor', '24bit'):
+            if os.environ.get('COLORTERM', '') in ('truecolor', '24bit'):
                 fmter = TerminalTrueColorFormatter(**parsed_opts)
             elif '256' in os.environ.get('TERM', ''):
                 fmter = Terminal256Formatter(**parsed_opts)
@@ -464,7 +464,7 @@ def main_inner(parser, argns):
 
     # provide coloring under Windows, if possible
     if not outfn and sys.platform in ('win32', 'cygwin') and \
-       fmter.name in ('Terminal', 'Terminal256'):  # pragma: no cover
+       fmter.name in ('Terminal', 'Terminal256'):
         # unfortunately colorama doesn't support binary streams on Py3
         outfile = UnclosingTextIOWrapper(outfile, encoding=fmter.encoding)
         fmter.encoding = None
@@ -507,7 +507,7 @@ def main_inner(parser, argns):
                 if hasattr(outfile, 'flush'):
                     outfile.flush()
             return 0
-        except KeyboardInterrupt:  # pragma: no cover
+        except KeyboardInterrupt:
             return 0
         finally:
             if outfn:
