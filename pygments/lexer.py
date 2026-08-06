@@ -718,7 +718,6 @@ class RegexLexer(Lexer, metaclass=RegexLexerMeta):
                             yield from action(self, m)
                     pos = m.end()
                     if new_state is not None:
-                        # state transition
                         if isinstance(new_state, tuple):
                             for state in new_state:
                                 if state == '#pop':
@@ -729,10 +728,7 @@ class RegexLexer(Lexer, metaclass=RegexLexerMeta):
                                 else:
                                     statestack.append(state)
                         elif isinstance(new_state, int):
-                            # pop, but keep at least one state on the stack
-                            # (random code leading to unexpected pops should
-                            # not allow exceptions)
-                            if abs(new_state) >= len(statestack):
+                            if abs(new_state) > len(statestack):
                                 del statestack[1:]
                             else:
                                 del statestack[new_state:]
@@ -743,11 +739,8 @@ class RegexLexer(Lexer, metaclass=RegexLexerMeta):
                         statetokens = tokendefs[statestack[-1]]
                     break
             else:
-                # We are here only if all state tokens have been considered
-                # and there was not a match on any of them.
                 try:
                     if text[pos] == '\n':
-                        # at EOL, reset state to "root"
                         statestack = ['root']
                         statetokens = tokendefs['root']
                         yield pos, Whitespace, '\n'
