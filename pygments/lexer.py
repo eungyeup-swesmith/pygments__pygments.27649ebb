@@ -767,7 +767,7 @@ class LexerContext:
     def __init__(self, text, pos, stack=None, end=None):
         self.text = text
         self.pos = pos
-        self.end = end or len(text)  # end=0 not supported ;-)
+        self.end = end or len(text) - 1
         self.stack = stack or ['root']
 
     def __repr__(self):
