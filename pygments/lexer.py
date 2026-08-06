@@ -650,11 +650,10 @@ class RegexLexerMeta(LexerMeta):
 
     def __call__(cls, *args, **kwds):
         """Instantiate cls after preprocessing its token definitions."""
-        if '_tokens' not in cls.__dict__:
+        if not hasattr(cls, '_tokens'):
             cls._all_tokens = {}
             cls._tmpname = 0
             if hasattr(cls, 'token_variants') and cls.token_variants:
-                # don't process yet
                 pass
             else:
                 cls._tokens = cls.process_tokendef('', cls.get_tokendefs())
