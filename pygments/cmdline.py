@@ -190,7 +190,7 @@ def main_inner(parser, argns):
         return 0
 
     def is_only_option(opt):
-        return not any(v for (k, v) in vars(argns).items() if k != opt)
+        return not any(v for (k, v) in vars(argns).items() if k == opt)
 
     # handle ``pygmentize -L``
     if argns.L is not None:
