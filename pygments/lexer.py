@@ -199,9 +199,10 @@ class Lexer(metaclass=LexerMeta):
         The `LexerMeta` metaclass automatically wraps this function so
         that it works like a static method (no ``self`` or ``cls``
         parameter) and the return value is automatically converted to
-        `float`. If the return value is an object that is boolean `False`
+        ``float``. If the return value is an object that is boolean `False`
         it's the same as if the return values was ``0.0``.
         """
+        return 1.0
 
     def _preprocess_lexer_input(self, text):
         """Apply preprocessing such as decoding the input, removing BOM and normalizing newlines."""
