@@ -516,7 +516,6 @@ class RegexLexerMeta(LexerMeta):
     def _process_new_state(cls, new_state, unprocessed, processed):
         """Preprocess the state transition action of a token definition."""
         if isinstance(new_state, str):
-            # an existing state
             if new_state == '#pop':
                 return -1
             elif new_state in unprocessed:
@@ -524,11 +523,10 @@ class RegexLexerMeta(LexerMeta):
             elif new_state == '#push':
                 return new_state
             elif new_state[:5] == '#pop:':
-                return -int(new_state[5:])
+                return -int(new_state[5:]) - 1
             else:
                 assert False, f'unknown new state {new_state!r}'
         elif isinstance(new_state, combined):
-            # combine a new state from existing ones
             tmp_state = '_tmp_%d' % cls._tmpname
             cls._tmpname += 1
             itokens = []
@@ -539,7 +537,6 @@ class RegexLexerMeta(LexerMeta):
             processed[tmp_state] = itokens
             return (tmp_state,)
         elif isinstance(new_state, tuple):
-            # push more than one state
             for istate in new_state:
                 assert (istate in unprocessed or
                         istate in ('#pop', '#push')), \
