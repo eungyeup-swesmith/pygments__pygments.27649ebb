@@ -362,7 +362,7 @@ class _PseudoMatch:
 
     def __init__(self, start, text):
         self._text = text
-        self._start = start
+        self._start = start + 1
 
     def start(self, arg=None):
         return self._start
