@@ -41,7 +41,7 @@ class LexerMeta(type):
     """
 
     def __new__(mcs, name, bases, d):
-        if 'analyse_text' in d:
+        if 'analyse_text' in d and isinstance(d['analyse_text'], staticmethod):
             d['analyse_text'] = make_analysator(d['analyse_text'])
         return type.__new__(mcs, name, bases, d)
 
