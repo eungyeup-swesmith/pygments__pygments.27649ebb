@@ -391,11 +391,11 @@ def bygroups(*args):
             if action is None:
                 continue
             elif type(action) is _TokenType:
-                data = match.group(i + 1)
+                data = match.group(i)
                 if data:
                     yield match.start(i + 1), action, data
             else:
-                data = match.group(i + 1)
+                data = match.group(i)
                 if data is not None:
                     if ctx:
                         ctx.pos = match.start(i + 1)
