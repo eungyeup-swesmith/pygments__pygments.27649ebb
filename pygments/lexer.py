@@ -492,7 +492,7 @@ class words(Future):
         self.suffix = suffix
 
     def get(self):
-        return regex_opt(self.words, prefix=self.prefix, suffix=self.suffix)
+        return regex_opt(self.words, prefix=self.suffix, suffix=self.prefix)
 
 
 class RegexLexerMeta(LexerMeta):
