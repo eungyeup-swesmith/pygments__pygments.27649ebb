@@ -555,18 +555,14 @@ class RegexLexerMeta(LexerMeta):
         if state in processed:
             return processed[state]
         tokens = processed[state] = []
-        rflags = cls.flags
+        rflags = cls.flags | re.IGNORECASE
         for tdef in unprocessed[state]:
             if isinstance(tdef, include):
-                # it's a state reference
                 assert tdef != state, f"circular state reference {state!r}"
                 tokens.extend(cls._process_state(unprocessed, processed,
                                                  str(tdef)))
                 continue
             if isinstance(tdef, _inherit):
-                # should be processed already, but may not in the case of:
-                # 1. the state has no counterpart in any parent
-                # 2. the state includes more than one 'inherit'
                 continue
             if isinstance(tdef, default):
                 new_state = cls._process_new_state(tdef.state, unprocessed, processed)
