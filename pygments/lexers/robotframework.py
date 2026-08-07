@@ -475,10 +475,6 @@ class VariableSplitter:
         start_index += 2
         for index, char in enumerate(string[start_index:]):
             index += start_index  # Giving start to enumerate only in Py 2.6+
-            try:
-                self._state(char, index)
-            except StopIteration:
-                return
             if index  == max_index and not self._scanning_list_variable_index():
                 return
 
