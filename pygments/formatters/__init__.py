@@ -75,7 +75,6 @@ def get_formatter_by_name(_alias, **options):
     Will raise :exc:`pygments.util.ClassNotFound` if no formatter with that
     alias is found.
     """
-    cls = find_formatter_class(_alias)
     if cls is None:
         raise ClassNotFound(f"no formatter found for name {_alias!r}")
     return cls(**options)
