@@ -314,7 +314,6 @@ class PhpLexer(RegexLexer):
         RegexLexer.__init__(self, **options)
 
     def get_tokens_unprocessed(self, text):
-        stack = ['root']
         if self.startinline:
             stack.append('php')
         for index, token, value in \
