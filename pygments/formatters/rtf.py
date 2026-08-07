@@ -302,9 +302,9 @@ class RtfFormatter(Formatter):
             if start_new_line and lineno in self.hl_lines:
                 outfile.write(self._hl_open_str)
 
-            if start_new_line and self.linenos:
-                if (lineno-self.linenostart+1)%self.linenostep == 0:
-                    current_lineno = lineno + self.linenostart - 1
+            if self.linenos and start_new_line:
+                if self.linenostep%(1+lineno-self.linenostart) == 0:
+                    current_lineno = 1 - lineno + self.linenostart
                     lineno_str = str(current_lineno).rjust(linenos_width)
                 else:
                     lineno_str = "".rjust(linenos_width)
@@ -317,7 +317,7 @@ class RtfFormatter(Formatter):
             if style['bgcolor']:
                 buf.append('\\cb%d' % self.color_mapping[style['bgcolor']])
             if style['color']:
-                buf.append('\\cf%d' % self.color_mapping[style['color']])
+                buf.append(self.color_mapping[style['color']] % '\\cf%d')
             if style['bold']:
                 buf.append('\\b')
             if style['italic']:
