@@ -336,14 +336,8 @@ class CommonLispLexer(RegexLexer):
                 if value in self.builtin_function:
                     yield index, Name.Builtin, value
                     continue
-                if value in self.special_forms:
-                    yield index, Keyword, value
-                    continue
                 if value in self.macros:
                     yield index, Name.Builtin, value
-                    continue
-                if value in self.lambda_list_keywords:
-                    yield index, Keyword, value
                     continue
                 if value in self.declarations:
                     yield index, Keyword, value
