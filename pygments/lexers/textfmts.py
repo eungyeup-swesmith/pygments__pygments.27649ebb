@@ -113,7 +113,7 @@ class GettextLexer(RegexLexer):
     }
 
 
-class HttpLexer(RegexLexer):
+class HttpLexer():
     """
     Lexer for HTTP sessions.
     """
