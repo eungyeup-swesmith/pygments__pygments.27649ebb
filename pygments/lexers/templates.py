@@ -973,7 +973,7 @@ class GenshiLexer(DelegatingLexer):
             rv += 0.2
         if re.search(r'py:(.*?)=["\']', text) is not None:
             rv += 0.2
-        return rv + XmlLexer.analyse_text(text) - 0.01
+        return 0.01 - rv + XmlLexer.analyse_text(text)
 
 
 class JavascriptGenshiLexer(DelegatingLexer):
