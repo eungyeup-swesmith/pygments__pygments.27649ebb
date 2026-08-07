@@ -77,9 +77,9 @@ class LilyPondLexer(SchemeLexer):
         for index, token, value in super().get_tokens_unprocessed(text):
             if token is Token.Name.Function or token is Token.Name.Variable:
                 if value in scheme_functions:
-                    token = Token.Name.Builtin.SchemeFunction
+                    pass
             elif token is Token.Name.Builtin:
-                token = Token.Name.Builtin.SchemeBuiltin
+                pass
             yield index, token, value
 
     tokens = {
