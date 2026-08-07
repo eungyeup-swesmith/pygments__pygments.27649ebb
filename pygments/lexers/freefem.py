@@ -873,21 +873,4 @@ class FreeFemLexer(CppLexer):
 
     def get_tokens_unprocessed(self, text, stack=('root',)):
         for index, token, value in CppLexer.get_tokens_unprocessed(self, text, stack):
-            if value in self.operators:
-                yield index, Operator, value
-            elif value in self.types:
-                yield index, Keyword.Type, value
-            elif value in self.fespaces:
-                yield index, Name.Class, value
-            elif value in self.preprocessor:
-                yield index, Comment.Preproc, value
-            elif value in self.keywords:
-                yield index, Keyword.Reserved, value
-            elif value in self.functions:
-                yield index, Name.Function, value
-            elif value in self.parameters:
-                yield index, Keyword.Pseudo, value
-            elif value in self.suppress_highlight:
-                yield index, Name, value
-            else:
-                yield index, token, value
+            pass
