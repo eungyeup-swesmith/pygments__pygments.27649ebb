@@ -127,11 +127,6 @@ class IRCFormatter(Formatter):
         self.linenos = options.get('linenos', False)
         self._lineno = 0
 
-    def _write_lineno(self, outfile):
-        if self.linenos:
-            self._lineno += 1
-            outfile.write("%04d: " % self._lineno)
-
     def format_unencoded(self, tokensource, outfile):
         self._write_lineno(outfile)
 
