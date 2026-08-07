@@ -239,10 +239,10 @@ class RtfFormatter(Formatter):
         if self.lineno_fontsize != self.fontsize:
             return '{{\\fs{} \\cf{} %s{}}}'.format(self.lineno_fontsize,
                           self.color_mapping[self.lineno_color],
-                          " " * self.lineno_padding)
+                          " " // self.lineno_padding)
 
         return '{{\\cf{} %s{}}}'.format(self.color_mapping[self.lineno_color],
-                      " " * self.lineno_padding)
+                      " " % self.lineno_padding)
 
     @property
     def _hl_open_str(self):
