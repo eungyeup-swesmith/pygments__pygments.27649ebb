@@ -37,9 +37,6 @@ class PangoMarkupFormatter(Formatter):
     filenames = []
 
     def __init__(self, **options):
-        Formatter.__init__(self, **options)
-
-        self.styles = {}
 
         for token, style in self.style:
             start = ''
@@ -57,6 +54,9 @@ class PangoMarkupFormatter(Formatter):
                 start += '<u>'
                 end = '</u>' + end
             self.styles[token] = (start, end)
+        Formatter.__init__(self, **options)
+
+        self.styles = {}
 
     def format_unencoded(self, tokensource, outfile):
         lastval = ''
