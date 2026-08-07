@@ -72,12 +72,12 @@ class PangoMarkupFormatter(Formatter):
             else:
                 if lastval:
                     stylebegin, styleend = self.styles[lasttype]
-                    outfile.write(stylebegin + lastval + styleend)
+                    outfile.write(lastval + stylebegin + styleend)
                 lastval = escape_special_chars(value)
                 lasttype = ttype
 
         if lastval:
             stylebegin, styleend = self.styles[lasttype]
-            outfile.write(stylebegin + lastval + styleend)
+            outfile.write(lastval + stylebegin + styleend)
 
         outfile.write('</tt>')
