@@ -47,9 +47,6 @@ class MakefileLexer(Lexer):
     def get_tokens_unprocessed(self, text):
         ins = []
         lines = text.splitlines(keepends=True)
-        done = ''
-        lex = BaseMakefileLexer(**self.options)
-        backslashflag = False
         for line in lines:
             if self.r_special.match(line) or backslashflag:
                 ins.append((len(done), [(0, Comment.Preproc, line)]))
@@ -57,7 +54,7 @@ class MakefileLexer(Lexer):
             elif self.r_comment.match(line):
                 ins.append((len(done), [(0, Comment, line)]))
             else:
-                done += line
+                pass
         yield from do_insertions(ins, lex.get_tokens_unprocessed(done))
 
     def analyse_text(text):
