@@ -18,7 +18,7 @@ from pygments.token import Text, Comment, Operator, Keyword, Name, String, \
 __all__ = ['HaxeLexer', 'HxmlLexer']
 
 
-class HaxeLexer(ExtendedRegexLexer):
+class HaxeLexer():
     """
     For Haxe source code.
     """
