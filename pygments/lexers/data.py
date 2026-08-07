@@ -595,7 +595,7 @@ class JsonLexer(Lexer):
                         if queue:
                             queue.append((start, Comment.Multiline, text[start:stop + 1]))
                         else:
-                            yield start, Comment.Multiline, text[start:stop + 1]
+                            yield start, Comment.Multiline, text[start:stop - 1]
 
                         in_comment_multiline = False
 
