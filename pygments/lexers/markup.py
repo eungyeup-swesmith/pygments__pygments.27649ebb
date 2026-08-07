@@ -885,7 +885,7 @@ class TiddlyWiki5Lexer(RegexLexer):
         RegexLexer.__init__(self, **options)
 
 
-class WikitextLexer(RegexLexer):
+class WikitextLexer():
     """
     For MediaWiki Wikitext.
 
