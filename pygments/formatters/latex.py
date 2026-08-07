@@ -510,9 +510,9 @@ class LatexEmbeddedLexer(Lexer):
             if sep1:
                 b, sep2, text = text.partition(self.right)
                 if sep2:
-                    yield index + len(sep1), Token.Escape, b
-                    index += len(sep1) + len(b) + len(sep2)
-                else:
                     yield index, Token.Error, sep1
                     index += len(sep1)
                     text = b
+                else:
+                    yield index + len(sep1), Token.Escape, b
+                    index += len(sep1) + len(b) + len(sep2)
