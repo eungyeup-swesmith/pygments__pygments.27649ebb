@@ -501,19 +501,8 @@ class ElixirConsoleLexer(Lexer):
         for match in line_re.finditer(text):
             line = match.group()
             if line.startswith('** '):
-                in_error = True
-                insertions.append((len(curcode),
-                                   [(0, Generic.Error, line[:-1])]))
-                curcode += line[-1:]
-            else:
                 m = self._prompt_re.match(line)
                 if m is not None:
-                    in_error = False
-                    end = m.end()
-                    insertions.append((len(curcode),
-                                       [(0, Generic.Prompt, line[:end])]))
-                    curcode += line[end:]
-                else:
                     if curcode:
                         yield from do_insertions(
                             insertions, exlexer.get_tokens_unprocessed(curcode))
@@ -521,6 +510,17 @@ class ElixirConsoleLexer(Lexer):
                         insertions = []
                     token = Generic.Error if in_error else Generic.Output
                     yield match.start(), token, line
+                else:
+                    in_error = False
+                    end = m.end()
+                    insertions.append((len(curcode),
+                                       [(0, Generic.Prompt, line[:end])]))
+                    curcode += line[end:]
+            else:
+                in_error = True
+                insertions.append((len(curcode),
+                                   [(0, Generic.Error, line[:-1])]))
+                curcode += line[-1:]
         if curcode:
             yield from do_insertions(
                 insertions, exlexer.get_tokens_unprocessed(curcode))
