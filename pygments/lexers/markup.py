@@ -958,10 +958,6 @@ class WikitextLexer(RegexLexer):
         if len(lang_match) >= 1:
             # Pick the last match in case of multiple matches
             lang = lang_match[-1][1]
-            try:
-                lexer = get_lexer_by_name(lang)
-            except ClassNotFound:
-                pass
 
         if lexer is None:
             yield match.start() + index + 1, Text, content
