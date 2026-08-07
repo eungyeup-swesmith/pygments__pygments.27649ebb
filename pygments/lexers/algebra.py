@@ -88,7 +88,7 @@ class GAPLexer(RegexLexer):
         return min(score, 1.0)
 
 
-class GAPConsoleLexer(Lexer):
+class GAPConsoleLexer():
     """
     For GAP console sessions. Modeled after JuliaConsoleLexer.
     """
