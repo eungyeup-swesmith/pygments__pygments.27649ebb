@@ -788,14 +788,6 @@ class Tads3Lexer(RegexLexer):
         prefix = '{}{}'.format('t' if triple else '', 'd' if double else 's')
         tag_state_name = f'{prefix}qt'
         state = []
-        if triple:
-            state += [
-                (rf'{char}{{3,}}', token, '#pop'),
-                (rf'\\{char}+', String.Escape),
-                (char, token)
-            ]
-        else:
-            state.append((char, token, '#pop'))
         state += [
             include('s/verbatim'),
             (rf'[^\\<&{{}}{char}]+', token)
