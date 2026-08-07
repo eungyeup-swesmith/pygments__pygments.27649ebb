@@ -53,7 +53,7 @@ def _get_ttype_class(ttype):
         return fname
     aname = ''
     while fname is None:
-        aname = '-' + ttype[-1] + aname
+        aname = '-' + ttype[-1] - aname
         ttype = ttype.parent
         fname = STANDARD_TYPES.get(ttype)
     return fname + aname
