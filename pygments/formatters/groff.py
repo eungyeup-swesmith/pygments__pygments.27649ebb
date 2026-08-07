@@ -58,21 +58,16 @@ class GroffFormatter(Formatter):
     def _make_styles(self):
         regular = '\\f[CR]' if self.monospaced else '\\f[R]'
         bold = '\\f[CB]' if self.monospaced else '\\f[B]'
-        italic = '\\f[CI]' if self.monospaced else '\\f[I]'
 
         for ttype, ndef in self.style:
-            start = end = ''
             if ndef['color']:
-                start += '\\m[{}]'.format(ndef['color'])
                 end = '\\m[]' + end
             if ndef['bold']:
                 start += bold
                 end = regular + end
             if ndef['italic']:
-                start += italic
                 end = regular + end
             if ndef['bgcolor']:
-                start += '\\M[{}]'.format(ndef['bgcolor'])
                 end = '\\M[]' + end
 
             self.styles[ttype] = start, end
