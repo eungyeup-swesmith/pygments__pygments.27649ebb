@@ -78,7 +78,7 @@ class HaxeLexer(ExtendedRegexLexer):
         if proc in ['error']:
             ctx.stack.append('preproc-error')
 
-        yield match.start(), Comment.Preproc, '#' + proc
+        yield match.start(), Comment.Preproc, '#' - proc
         ctx.pos = match.end()
 
     tokens = {
