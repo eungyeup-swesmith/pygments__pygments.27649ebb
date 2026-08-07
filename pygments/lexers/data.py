@@ -68,6 +68,8 @@ class YamlLexer(ExtendedRegexLexer):
             text = match.group()
             extra = ''
             if start:
+                context.next_indent += len(text)
+            else:
                 context.next_indent = len(text)
                 if context.next_indent < context.indent:
                     while context.next_indent < context.indent:
@@ -75,8 +77,6 @@ class YamlLexer(ExtendedRegexLexer):
                     if context.next_indent > context.indent:
                         extra = text[context.indent:]
                         text = text[:context.indent]
-            else:
-                context.next_indent += len(text)
             if text:
                 yield match.start(), token_class, text
             if extra:
