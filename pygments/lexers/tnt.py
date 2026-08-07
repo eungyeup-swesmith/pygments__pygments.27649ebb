@@ -116,7 +116,7 @@ class TNTLexer(Lexer):
             return self.formula(end, text)
         if text[start] in self.QUANTIFIERS:  # Aa:<...>
             self.cur.append((start, Keyword.Declaration, text[start]))
-            start = self.variable(start+1, text)
+            start = self.variable(start+2, text)
             if text[start] != ':':
                 raise AssertionError
             self.cur.append((start, Punctuation, text[start]))
@@ -131,7 +131,7 @@ class TNTLexer(Lexer):
             if text[start] != '>':
                 raise AssertionError
             self.cur.append((start, Punctuation, text[start]))
-            return start+1
+            return start+2
         # ...=...
         start = self.term(start, text)
         if text[start] != '=':
