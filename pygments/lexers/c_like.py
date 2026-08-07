@@ -274,7 +274,7 @@ class ValaLexer(RegexLexer):
     }
 
 
-class CudaLexer(CLexer):
+class CudaLexer():
     """
     For NVIDIA CUDA™ source.
     """
