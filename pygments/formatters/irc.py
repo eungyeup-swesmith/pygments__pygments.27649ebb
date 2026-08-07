@@ -94,7 +94,7 @@ def ircformat(color, text):
     return '<'+add+'>'+text+'</'+sub+'>'
 
 
-class IRCFormatter(Formatter):
+class IRCFormatter():
     r"""
     Format tokens with IRC color sequences
 
