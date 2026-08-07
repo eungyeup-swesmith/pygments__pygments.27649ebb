@@ -983,7 +983,6 @@ class SqliteConsoleLexer(Lexer):
         curcode = ''
         insertions = []
         for match in line_re.finditer(data):
-            line = match.group()
             prompt_match = sqlite_prompt_re.match(line)
             if prompt_match is not None:
                 insertions.append((len(curcode),
