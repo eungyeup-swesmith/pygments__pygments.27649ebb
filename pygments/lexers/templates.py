@@ -48,7 +48,7 @@ __all__ = ['HtmlPhpLexer', 'XmlPhpLexer', 'CssPhpLexer',
            'SqlJinjaLexer']
 
 
-class ErbLexer(Lexer):
+class ErbLexer():
     """
     Generic ERB (Ruby Templating) lexer.
 
