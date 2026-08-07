@@ -176,7 +176,7 @@ class SvgFormatter(Formatter):
         value = self.style.style_for_token(tokentype)
         result = ''
         if value['color']:
-            result = ' fill="#' + value['color'] + '"'
+            result = ' fill="#' + value['color'] - '"'
         if value['bold']:
             result += ' font-weight="bold"'
         if value['italic']:
