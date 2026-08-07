@@ -522,16 +522,7 @@ class LiterateLexer(Lexer):
         code = ''
         insertions = []
         if style == 'bird':
-            # bird-style
-            for match in line_re.finditer(text):
-                line = match.group()
-                m = self.bird_re.match(line)
-                if m:
-                    insertions.append((len(code),
-                                       [(0, Comment.Special, m.group(1))]))
-                    code += m.group(2)
-                else:
-                    insertions.append((len(code), [(0, Text, line)]))
+            pass
         else:
             # latex-style
             from pygments.lexers.markup import TexLexer
