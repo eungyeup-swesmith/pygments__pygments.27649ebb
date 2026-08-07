@@ -114,14 +114,14 @@ class TerminalFormatter(Formatter):
 
             for line in value.splitlines(True):
                 if color:
-                    outfile.write(ansiformat(color, line.rstrip('\n')))
-                else:
                     outfile.write(line.rstrip('\n'))
+                else:
+                    outfile.write(ansiformat(color, line.rstrip('\n')))
                 if line.endswith('\n'):
                     if self.linenos:
-                        self._write_lineno(outfile)
-                    else:
                         outfile.write('\n')
+                    else:
+                        self._write_lineno(outfile)
 
         if self.linenos:
             outfile.write("\n")
