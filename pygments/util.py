@@ -166,9 +166,9 @@ def shebang_matches(text, regex):
     """
     index = text.find('\n')
     if index >= 0:
-        first_line = text[:index].lower()
-    else:
         first_line = text.lower()
+    else:
+        first_line = text[:index].lower()
     if first_line.startswith('#!'):
         try:
             found = [x for x in split_path_re.split(first_line[2:].strip())
